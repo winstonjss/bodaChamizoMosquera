@@ -788,6 +788,7 @@ const CONFIG = {
   function openInvitation() {
     if (opened) return;
     opened = true;
+    if (window.__iniciarMusica) window.__iniciarMusica();
     cover.classList.add('opening');
     envelope.classList.add('open');
 
@@ -801,7 +802,6 @@ const CONFIG = {
     setTimeout(function () {
       cover.classList.add('hidden');
       revealAll();
-      if (window.__iniciarMusica) window.__iniciarMusica();
     }, 2550);
   }
 
@@ -933,7 +933,8 @@ revealAll();
   function probar() {
     if (intento >= FUENTES.length) { sinAudio = true; return; }
     const a = new Audio();
-    a.preload = 'metadata';
+    audio = a;
+    a.preload = 'auto';
     a.loop = true;
     let fallo = false;
 
